@@ -1,0 +1,62 @@
+# JALIONS SECURITY INSPECTOR
+# Version 0.1
+# Created by: (Jalal din jonyor)
+def main():
+    print("\n================================")
+    print("   JALIONS SECURITY INSPECTOR")
+    print("    Created by: (Jalal din jonyor)")
+    print("================================")
+
+    print("\nWelcome to JALIONS Cyber Defense.")
+
+    score = 100
+    findings = []
+
+    checks = [
+        ("Administrator MFA enabled?", 20),
+        ("Software updated?", 20),
+        ("Backups protected?", 20),
+        ("HTTPS enabled?", 20),
+        ("Access permissions reviewed?", 20)
+    ]
+
+    for question, risk in checks:
+        answer = input(f"\n{question} (y/n/u): ").lower().strip()
+
+        if answer == "n":
+            score -= risk
+            findings.append(question)
+
+        elif answer not in ("y", "u"):
+            print("Invalid answer. Please use y, n or u.")
+
+    print("\n========== REPORT ==========")
+    print(f"Checklist score: {max(score, 0)}/100")
+
+    if findings:
+        print("\nItems requiring attention:")
+        for item in findings:
+            print("- " + item)
+    else:
+        print("\nNo negative answers recorded.")
+
+    print("\nThis is a basic checklist, not a full security audit.")
+    try:
+        from fpdf import FPDF
+        pdf = FPDF()
+        pdf.add_page()
+        pdf.set_font("Arial", size=14)
+        pdf.cell(200, 10, txt="JALIONS Security Report", ln=True, align='C')
+        pdf.set_font("Arial", size=12)
+        pdf.cell(200, 10, txt=f"Score: {max(score, 0)}/100", ln=True)
+        if findings:
+            for item in findings:
+                pdf.cell(200, 10, txt=f"- {item}", ln=True)
+        else:
+            pdf.cell(200, 10, txt="No negative answers recorded.", ln=True)
+        pdf.output("report.pdf")
+        print("Rapport PDF t7afed f report.pdf")
+    except Exception as e:
+        print(f"Ma9darch nsayeb PDF: {e}")
+if __name__ == "__main__":
+    main()
